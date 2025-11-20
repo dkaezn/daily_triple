@@ -1,0 +1,215 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:HabitTrackerApp.ViewModels"
+             xmlns:models="clr-namespace:HabitTrackerApp.Models"
+             xmlns:converters="clr-namespace:HabitTrackerApp.Converters"
+             x:Class="HabitTrackerApp.MainPage"
+             Title="Habit Tracker"
+             BackgroundColor="{AppThemeBinding Light=#FAFAFA, Dark=#121212}">
+
+    <ContentPage.BindingContext>
+        <viewmodels:MainViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- 1. Calendar Strip -->
+            <Frame Padding="0" CornerRadius="12"
+                   BackgroundColor="{AppThemeBinding Light=#FAFAFA, Dark=#121212}"
+                   BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#303030}"
+                   HasShadow="True">
+                <StackLayout>
+                    <Label Text="Calendar" 
+                           FontSize="18" 
+                           FontAttributes="Bold"
+                           Margin="15,10,15,5"
+                           TextColor="{AppThemeBinding Light=#212121, Dark=White}"/>
+                    
+                    <ScrollView x:Name="CalendarScrollView" 
+                                HorizontalScrollBarVisibility="Never"
+                                Orientation="Horizontal"
+                                HeightRequest="70">
+                        <HorizontalStackLayout x:Name="CalendarStrip" 
+                                            Spacing="10"
+                                            Padding="15,10"
+                                            VerticalOptions="Center"/>
+                    </ScrollView>
+                </StackLayout>
+            </Frame>
+
+            <!-- 2. Tasks Section -->
+            <Frame Padding="0" CornerRadius="12"
+                   BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}"
+                   BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#404040}"
+                   HasShadow="True">
+                <StackLayout>
+                    <Label Text="{Binding TaskCompletionText}" 
+                           FontSize="18" 
+                           FontAttributes="Bold"
+                           Margin="15,10,15,5"
+                           TextColor="{AppThemeBinding Light=#212121, Dark=White}"/>
+
+                    <!-- Task 1 -->
+                    <Grid ColumnDefinitions="*,Auto" Margin="15,0,15,10">
+                        <Entry Text="{Binding Task1Name}" 
+                               FontSize="16"
+                               Placeholder="Enter Task 1"
+                               HorizontalOptions="FillAndExpand" />
+                              
+                        <HorizontalStackLayout Grid.Column="1" Spacing="10">
+                            <Button Text="✓ Done" 
+                                    Command="{Binding MarkTaskDoneCommand}"
+                                    CommandParameter="1"
+                                    WidthRequest="80"
+                                    CornerRadius="20"
+                                    BackgroundColor="#4CAF50"
+                                    TextColor="White"
+                                    IsVisible="{Binding IsTask1Done, Converter={StaticResource InverseBoolConverter}}"/>
+                            
+                            <Button Text="Undo" 
+                                    Command="{Binding MarkTaskUndoneCommand}"
+                                    CommandParameter="1"
+                                    WidthRequest="80"
+                                    CornerRadius="20"
+                                    BackgroundColor="#F44336"
+                                    TextColor="White"
+                                    IsVisible="{Binding IsTask1Done}"/>
+                        </HorizontalStackLayout>
+                    </Grid>
+
+                    <!-- Task 2 -->
+                    <Grid ColumnDefinitions="*,Auto" Margin="15,0,15,10">
+                        <Entry Text="{Binding Task2Name}" 
+                               FontSize="16"
+                               Placeholder="Enter Task 2"
+                               HorizontalOptions="FillAndExpand" />
+                        <HorizontalStackLayout Grid.Column="1" Spacing="10">
+                            <Button Text="✓ Done" 
+                                    Command="{Binding MarkTaskDoneCommand}"
+                                    CommandParameter="2"
+                                    WidthRequest="80"
+                                    CornerRadius="20"
+                                    BackgroundColor="#4CAF50"
+                                    TextColor="White"
+                                    IsVisible="{Binding IsTask2Done, Converter={StaticResource InverseBoolConverter}}"/>
+                            
+                            <Button Text="Undo" 
+                                    Command="{Binding MarkTaskUndoneCommand}"
+                                    CommandParameter="2"
+                                    WidthRequest="80"
+                                    CornerRadius="20"
+                                    BackgroundColor="#F44336"
+                                    TextColor="White"
+                                    IsVisible="{Binding IsTask2Done}"/>
+                        </HorizontalStackLayout>
+                    </Grid>
+
+                    <!-- Task 3 -->
+                    <Grid ColumnDefinitions="*,Auto" Margin="15,0,15,10">
+                        <Entry Text="{Binding Task3Name}" 
+                               FontSize="16"
+                               Placeholder="Enter Task 3"
+                               HorizontalOptions="FillAndExpand" />
+                        <HorizontalStackLayout Grid.Column="1" Spacing="10">
+                            <Button Text="✓ Done" 
+                                    Command="{Binding MarkTaskDoneCommand}"
+                                    CommandParameter="3"
+                                    WidthRequest="80"
+                                    CornerRadius="20"
+                                    BackgroundColor="#4CAF50"
+                                    TextColor="White"
+                                    IsVisible="{Binding IsTask3Done, Converter={StaticResource InverseBoolConverter}}"/>
+                            
+                            <Button Text="Undo" 
+                                    Command="{Binding MarkTaskUndoneCommand}"
+                                    CommandParameter="3"
+                                    WidthRequest="80"
+                                    CornerRadius="20"
+                                    BackgroundColor="#F44336"
+                                    TextColor="White"
+                                    IsVisible="{Binding IsTask3Done}"/>
+                        </HorizontalStackLayout>
+                    </Grid>
+
+                    <Label Text="🎉 All tasks completed! Great job!" 
+                           FontSize="14"
+                           HorizontalOptions="Center"
+                           Margin="0,10"
+                           TextColor="#4CAF50"
+                           IsVisible="{Binding AllTasksCompleted}"/>
+                </StackLayout>
+            </Frame>
+
+            <!-- 3. Habits Section -->
+            <Frame Padding="0" CornerRadius="12"
+                   BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}"
+                   BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#404040}"
+                   HasShadow="True">
+                <StackLayout>
+                    <Label Text="My Habits" 
+                           FontSize="18" 
+                           FontAttributes="Bold"
+                           Margin="15,10,15,5"
+                           TextColor="{AppThemeBinding Light=#212121, Dark=White}"/>
+                    
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" Margin="15,0,15,10">
+                        <Entry Placeholder="Enter new habit" 
+                               Text="{Binding NewHabit}"
+                               ReturnCommand="{Binding AddHabitCommand}"
+                               ClearButtonVisibility="WhileEditing"
+                               BackgroundColor="Transparent"
+                               TextColor="{AppThemeBinding Light=#212121, Dark=White}"/>
+                        <Button Text="Add" 
+                                Command="{Binding AddHabitCommand}"
+                                Grid.Column="1" 
+                                WidthRequest="80"
+                                CornerRadius="20"
+                                BackgroundColor="{AppThemeBinding Light=#512BD4, Dark=#7A5AFF}"
+                                TextColor="White"/>
+                    </Grid>
+
+                    <CollectionView ItemsSource="{Binding Habits}" SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:HabitItem">
+                                <Frame Padding="15" 
+                                       Margin="15,5" 
+                                       CornerRadius="10"
+                                       BackgroundColor="{Binding StatusColor}"
+                                       BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#404040}">
+                                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                                        <Label Text="{Binding Name}" 
+                                               FontSize="16"
+                                               TextColor="{AppThemeBinding Light=#212121, Dark=White}"
+                                               Grid.Column="0" Grid.Row="0"/>
+                                        <Label Text="{Binding Status}" 
+                                               FontSize="12"
+                                               TextColor="{AppThemeBinding Light=#757575, Dark=#BDBDBD}"
+                                               Grid.Column="0" Grid.Row="1"/>
+                                        <HorizontalStackLayout Spacing="10" Grid.Column="1" Grid.RowSpan="2">
+                                            <Button Text="✓ Done" 
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:MainViewModel}}, Path=MarkHabitDoneCommand}"
+                                                    CommandParameter="{Binding}"
+                                                    WidthRequest="80"
+                                                    CornerRadius="20"
+                                                    BackgroundColor="{AppThemeBinding Light=#4CAF50, Dark=#388E3C}"
+                                                    TextColor="White"/>
+                                            <Button Text="✗ Remove" 
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:MainViewModel}}, Path=MarkHabitUndoneCommand}"
+                                                    CommandParameter="{Binding}"
+                                                    WidthRequest="80"
+                                                    CornerRadius="20"
+                                                    BackgroundColor="{AppThemeBinding Light=#F44336, Dark=#D32F2F}"
+                                                    TextColor="White"/>
+                                        </HorizontalStackLayout>
+                                    </Grid>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </StackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

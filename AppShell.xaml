@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="HabitTrackerApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:HabitTrackerApp"
+    xmlns:pages="clr-namespace:HabitTrackerApp.Views"
+    xmlns:views="clr-namespace:HabitTrackerApp.Views"
+    FlyoutBehavior="Disabled"
+    Title="HabitTrackerApp">
+
+    <!-- Flyout Header (optional) -->
+    <Shell.FlyoutHeader>
+        <Grid HeightRequest="200">
+            <Image Source="header_logo.png"
+                   Aspect="AspectFill"
+                   Opacity="0.8"/>
+            <Label Text="Habit Tracker"
+                   FontSize="Large"
+                   TextColor="White"
+                   VerticalOptions="End"
+                   Margin="20"/>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <!-- Login Page (non-flyout item) -->
+    <ShellContent
+        Title="Login"
+        ContentTemplate="{DataTemplate pages:LoginPage}"
+        Route="LoginPage"
+        FlyoutItemIsVisible="False"/>
+
+    <!-- Main App Pages (flyout items) -->
+    <FlyoutItem Title="Home" Icon="home.png">
+        <ShellContent
+            
+            
+            Route="MainPage"
+            ContentTemplate="{DataTemplate local:MainPage}" />
+    </FlyoutItem>
+
+    
+
+</Shell>

@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:HabitTrackerApp.Converters"
+             x:Class="HabitTrackerApp.App">
+    
+    <Application.Resources>
+        <ResourceDictionary>
+            <converters:DayColorConverter x:Key="DayColorConverter" />
+            <converters:DayTextColorConverter x:Key="DayTextColorConverter" />
+            <converters:TaskStatusColorConverter x:Key="TaskStatusColorConverter" />
+            <converters:TaskStatusFontConverter x:Key="TaskStatusFontConverter" />
+            <converters:InverseBoolConverter x:Key="InverseBoolConverter" />
+      
+
+   
+            <!-- Color Resources -->
+            <Color x:Key="Primary">#512BD4</Color>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
